@@ -14,7 +14,7 @@ git add .
 git commit -m "Initial commit with portfolio and README"
 
 # Add your GitHub repo URL
-git remote add origin https://github.com/yourusername/Geethma-Portfolio.git
+git remote add origin [https://github.com/yourusername/Geethma-Portfolio.git](https://github.com/geethmaN/Geethma-Abeywickrama-Portfolio/tree/main)
 
 # Push to GitHub
 git push -u origin main
