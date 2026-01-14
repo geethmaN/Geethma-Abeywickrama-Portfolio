@@ -1,0 +1,174 @@
+/* Global Reset */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:#1f1f2e;color:#f0f0f0;line-height:1.6;scroll-behavior:smooth;}
+a{text-decoration:none;color:inherit;}
+
+/* Navbar */
+.navbar{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px 10%;background:#1f1f2e;z-index:1000;}
+.logo{font-size:1.5rem;font-weight:bold;color:#e7c935;}
+.nav-links{list-style:none;display:flex;transition:0.3s;}
+.nav-links li{margin-left:25px;}
+.nav-links a{transition:0.3s;color:#f0f0f0;font-weight:500;}
+.nav-links a:hover,.nav-links a.active{color:#f3c969;}
+.hamburger{display:none;flex-direction:column;cursor:pointer;}
+.hamburger span{height:3px;width:25px;background:#f3c969;margin:4px 0;border-radius:5px;transition:0.3s;}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.active span:nth-child(2){opacity:0;}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+@media(max-width:768px){.hamburger{display:flex;}.nav-links{position:absolute;top:70px;right:0;background:#1f1f2e;width:100%;flex-direction:column;align-items:center;transform:translateY(-100%);opacity:0;transition:0.3s;}.nav-links.active{transform:translateY(0);opacity:1;}.nav-links li{margin:20px 0;}}
+
+/* Hero */
+#hero{display:flex;align-items:center;justify-content:center;min-height:90vh;padding:50px 10%;background:linear-gradient(175deg,#393952,#222230);}
+.hero-container{display:flex;gap:15px;flex-wrap:wrap;align-items:center;justify-content:center;}
+.hero-text h1{font-size:3rem;margin-bottom:10px;}
+.hero-text h2{font-size:1.5rem;margin-bottom:15px;}
+.hero-text p{margin-bottom:20px;}
+
+
+.change-text h3,
+.change-text h3 .word {
+    color: #f3c969; /* yellow */
+}
+
+/* Hero Buttons */
+.hero-text .btn {
+  display: inline-block;
+  margin-right: 15px;
+  margin-top: 10px;
+  padding:12px 25px;
+  background:#f8f7f4;
+  color:#1f1f2e;
+  font-weight:bold;
+  border-radius:25px;
+  transition:0.3s;
+  border:2px solid #f3c969;
+}
+.hero-text .btn:hover{transform:translateY(-3px);background:#e0c250;}
+
+/* Download CV button */
+.hero-text .btn.btn-secondary {
+  background:#ffffff;
+  color:#1f1f2e;
+  border:2px solid #f3c969;
+}
+.hero-text .btn.btn-secondary:hover {
+  background:#f3c969;
+  color:#1f1f2e;
+}
+
+.hero-image img{width:300px;border-radius:5%;border:4px solid #f1f0ed;}
+@media(max-width:768px){
+  .hero-container{flex-direction:column;}
+  .hero-image img{width:300px;margin-top:20px;}
+  .hero-text h1{font-size:2rem;}
+  .hero-text h2{font-size:1.2rem;}
+  .hero-text .btn{margin-right:0;margin-bottom:10px;} /* stacked buttons */
+}
+
+/* Define CSS variables */
+:root {
+    --icon-color: #f8f6f2;
+    --icon-hover-color: #ffffff;
+    --hover-bg-color: #f3c969;
+}
+
+/* Social Icons container */
+.social-icons {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start; /* desktop */
+}
+
+.social-icons a {
+    position: relative; /* required for ::before */
+    color: var(--icon-color);
+    font-size: 1.5rem;
+    padding: 8px 12px; /* add some space for hover background */
+    border-radius: 8px; /* rounded background effect */
+    transition: color 0.3s;
+}
+
+.social-icons a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 100%;
+    background: var(--hover-bg-color);
+    border-radius: 8px;
+    transition: width 0.6s;
+    z-index: -1;
+}
+
+.social-icons a:hover {
+    color: var(--icon-hover-color);
+}
+
+.social-icons a:hover::before {
+    width: 100%;
+}
+.social-icons a:hover {
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* Mobile */
+@media(max-width:768px){
+    .social-icons{
+        justify-content:center;
+        margin-top:15px;
+    }
+}
+
+
+
+
+/* Sections */
+section{padding:50px 10%;}
+h2{font-size:2rem;color:#f3c969;margin-bottom:20px;}
+
+/* Skills */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:15px;}
+.skill-card{background:#2a2a3d;padding:20px;border-radius:12px;text-align:center;transition:0.3s;cursor:pointer;}
+.skill-card i{font-size:2rem;margin-bottom:10px;color:#f3c969;}
+.skill-card:hover{transform:translateY(-5px);box-shadow:0 8px 15px rgba(0,0,0,0.3);}
+.skill-card span{display:block;margin-top:5px;font-weight:bold;}
+
+/* Projects */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.project-card{background:#2a2a3d;padding:15px;border-radius:12px;transition:0.3s;}
+.project-card img{width:100%;border-radius:12px;margin-bottom:10px;}
+.project-card:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,0.3);}
+.project-card a{color:#f3c969;font-weight:bold;}
+
+/* Timeline */
+.timeline{border-left:2px solid #f3c969;position:relative;margin-left:20px;padding-left:20px;}
+.timeline-item{position:relative;margin-bottom:30px;}
+.timeline-date{position:absolute;left:-80px;top:0;color:#f3c969;font-weight:bold;}
+.timeline-content h3{margin-bottom:5px;}
+@media(max-width:768px){.timeline-date{left:-60px;font-size:0.9rem;}}
+
+
+/* Contact */
+.contact-info p{margin-bottom:10px;}
+.contact-info i{color:#f3c969;margin-right:8px;}
+form input,form textarea{width:100%;padding:12px;margin-bottom:15px;border-radius:8px;border:1px solid #ccc;background:#2a2a3d;color:#f0f0f0;}
+form input:focus,form textarea:focus{border-color:#f3c969;outline:none;}
+form button{padding:12px;background:#f3c969;color:#1f1f2e;font-weight:bold;border-radius:8px;cursor:pointer;transition:0.3s;}
+form button:hover{transform:translateY(-2px);background:#e0c250;}
+
+/* Fade in */
+.fade-in{opacity:0;transform:translateY(30px);transition:all 0.8s ease;}
+.fade-in.show{opacity:1;transform:translateY(0);}
+
+/* Hero rotating text */
+.change-text{font-size:1.5rem;font-weight:600;}
+.change-text h3{display:inline-flex;position:relative;margin:0;vertical-align:top;}
+.change-text h3 .word{position:absolute;display:flex;opacity:0;}
+.change-text h3 .word .letter{display:inline-block;transform-origin:center center 25px;}
+.change-text h3 .word .letter.out{transform:rotateX(90deg);transition:0.32s cubic-bezier(0.6,0,0.7,0.2);}
+.change-text h3 .word .letter.in{transition:0.38s ease;}
+.change-text h3 .word .letter.behind{transform:rotateX(-90deg);}
+
